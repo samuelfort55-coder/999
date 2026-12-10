@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21130e">
+<title>Calçada Alta | Cardápio do Dia</title>
+<style>
+:root{--bg:#f7f2e9;--ink:#241711;--red:#b52b1e;--yellow:#f2c928;--green:#426b3b;--muted:#766b60;--card:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#24130e,#51251a);color:white;padding:26px 18px 24px;text-align:center;border-bottom:6px solid var(--yellow)}
+.brand{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#f8d94d;font-weight:800}
+h1{margin:8px 0 4px;font-size:clamp(32px,7vw,54px);line-height:.98;font-weight:1000;text-transform:uppercase;color:var(--yellow);text-shadow:2px 3px #7e1d15}
+header p{margin:10px 0 0;color:#f6e9d7;font-size:15px}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px 110px}
+.promo{background:var(--red);color:white;border-radius:18px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 22px;box-shadow:0 5px 0 #7d2018}
+.promo strong{font-size:clamp(20px,4vw,27px)}.price{font-size:clamp(30px,6vw,42px);font-weight:1000;color:var(--yellow);white-space:nowrap}
+.intro{font-size:14px;color:var(--muted);margin:0 0 22px;line-height:1.5}
+h2{font-size:23px;margin:28px 0 13px;display:flex;align-items:center;gap:9px}
+h2:after{content:"";height:3px;background:#e5d9c7;flex:1;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:13px}
+.item{background:var(--card);border:1px solid #eadfce;border-radius:15px;overflow:hidden;box-shadow:0 3px 10px #3c21100c;display:flex;flex-direction:column}
+.foodpic{height:112px;background:linear-gradient(135deg,#f3e2c6,#e7cda7);display:grid;place-items:center;font-size:54px}
+.info{padding:13px;display:flex;flex-direction:column;flex:1}
+.info h3{font-size:16px;margin:0 0 5px}.info p{font-size:12px;color:var(--muted);margin:0 0 12px;min-height:28px;line-height:1.35}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.money{font-weight:900;color:var(--green);font-size:17px}
+.add{border:0;background:var(--yellow);color:#26170c;font-weight:900;padding:9px 12px;border-radius:9px;cursor:pointer}
+.add:hover{filter:brightness(.95)}button{font:inherit}
+.note{background:#fff4c8;border-left:5px solid var(--yellow);padding:13px 15px;border-radius:9px;margin-top:22px;font-size:13px;line-height:1.5}
+.cart-fab{position:fixed;bottom:16px;right:16px;background:var(--green);color:white;border:0;border-radius:50px;padding:14px 19px;font-weight:900;box-shadow:0 6px 22px #0003;cursor:pointer;z-index:5}
+.count{background:var(--yellow);color:#21130e;border-radius:20px;padding:2px 7px;margin-left:5px}
+.overlay{position:fixed;inset:0;background:#0008;display:none;z-index:10}.overlay.open{display:block}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#fffdf8;padding:20px;overflow:auto;box-shadow:-8px 0 25px #0002}
+.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px}
+.drawerhead h2{margin:0}.close{border:0;background:#eee;border-radius:50%;width:35px;height:35px;cursor:pointer}
+.cartline{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px 0;border-bottom:1px solid #eee}
+.cartline small{display:block;color:var(--muted);margin-top:4px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{border:0;background:#eee;border-radius:6px;width:25px;height:25px;cursor:pointer}
+.lineprice{font-weight:800;white-space:nowrap}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:20px 0}
+.checkout{width:100%;background:var(--red);color:white;border:0;border-radius:11px;padding:14px;font-weight:900;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:45px 10px}
+footer{text-align:center;padding:28px 15px;background:#24130e;color:#e9d9c7;font-size:12px}
+@media(max-width:480px){.promo{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foodpic{height:90px;font-size:43px}.info{padding:10px}.info h3{font-size:14px}.add{padding:8px;font-size:12px}.money{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🍴 Bar e Marmitaria</div>
+  <h1>Calçada Alta</h1>
+  <p>Comida caseira • Sabor de verdade • Cardápio do dia</p>
+</header>
+<main class="wrap">
+  <section class="promo"><strong>🍛 Monte sua marmita!</strong><span class="price">A partir de R$ 20,00</span></section>
+  <p class="intro">Escolha sua proteína, acrescente acompanhamentos e bebidas. Este é um cardápio demonstrativo: os preços e opções podem ser ajustados.</p>
+
+  <h2>🥩 Proteínas</h2>
+  <div class="grid" id="proteins"></div>
+  <h2>🍚 Acompanhamentos</h2>
+  <div class="grid" id="sides"></div>
+  <h2>🧃 Sucos</h2>
+  <div class="grid" id="juices"></div>
+  <h2>🥤 Refrigerantes</h2>
+  <div class="grid" id="sodas"></div>
+  <div class="note"><b>Observação:</b> o valor da marmita pode variar de acordo com a proteína escolhida. Os valores individuais exibidos nas bebidas e adicionais são ilustrativos.</div>
+</main>
+<footer>Bar e Marmitaria Calçada Alta · Cardápio demonstrativo</footer>
+
+<button class="cart-fab" onclick="openCart()">🛍️ Sacolinha <span class="count" id="count">0</span></button>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+ <aside class="drawer">
+  <div class="drawerhead"><h2>🛍️ Sua sacolinha</h2><button class="close" onclick="closeCart()">✕</button></div>
+  <div id="cartitems"><div class="empty">Sua sacolinha está vazia.<br>Adicione algo gostoso! 😋</div></div>
+  <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+  <button class="checkout" onclick="finishOrder()">Finalizar demonstração</button>
+  <p style="font-size:11px;color:#766b60;text-align:center">Nenhum pedido real será enviado.</p>
+ </aside>
+</div>
+<script>
+const menu = {
+ proteins:[
+  ["Bife","🥩","Bife grelhado ou acebolado",20],
+  ["Peixada","🐟","Peixe preparado ao molho",22],
+  ["Estrogonofe","🍲","Estrogonofe cremoso",22],
+  ["Frango ao molho","🍗","Frango bem temperado",20],
+  ["Carne de sol","🥘","Carne de sol acebolada",24],
+  ["Costela de porco","🍖","Costelinha suína",23],
+  ["Linguiça","🌭","Linguiça acebolada",20]
+ ],
+ sides:[
+  ["Arroz branco","🍚","Porção de arroz",0],
+  ["Feijão","🫘","Feijão caseiro",0],
+  ["Macarrão","🍝","Macarrão do dia",0],
+  ["Farofa","🥣","Farofa temperada",0],
+  ["Purê de batata","🥔","Purê cremoso",0],
+  ["Salada","🥗","Salada fresca",0],
+  ["Batata frita","🍟","Porção de batata frita",5]
+ ],
+ juices:[
+  ["Suco de laranja","🍊","Copo 300 ml",6],
+  ["Suco de acerola","🍹","Copo 300 ml",6],
+  ["Suco de maracujá","🍹","Copo 300 ml",6],
+  ["Suco de cajá","🥭","Copo 300 ml",6]
+ ],
+ sodas:[
+  ["Coca-Cola lata","🥤","Lata 350 ml",6],
+  ["Guaraná lata","🥤","Lata 350 ml",5],
+  ["Fanta lata","🥤","Lata 350 ml",5],
+  ["Refrigerante 1 L","🧃","Garrafa 1 litro",9],
+  ["Refrigerante 2 L","🥤","Garrafa 2 litros",12]
+ ]
+};
+const cart=[];
+const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function renderSection(id,items,category){
+ document.getElementById(id).innerHTML=items.map((x,i)=>`
+ <article class="item"><div class="foodpic">${x[1]}</div><div class="info"><h3>${x[0]}</h3><p>${x[2]}</p>
+ <div class="bottom"><span class="money">${x[3]===0?"Incluso":brl(x[3])}</span><button class="add" onclick="addItem('${category}',${i})">+ Adicionar</button></div></div></article>`).join("");
+}
+renderSection("proteins",menu.proteins,"proteins");
+renderSection("sides",menu.sides,"sides");
+renderSection("juices",menu.juices,"juices");
+renderSection("sodas",menu.sodas,"sodas");
+function addItem(cat,i){
+ const x=menu[cat][i], key=cat+"-"+i;
+ const found=cart.find(a=>a.key===key);
+ if(found)found.qty++;else cart.push({key,name:x[0],price:x[3],qty:1,category:cat});
+ updateCart();
+}
+function updateCart(){
+ const qty=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("count").textContent=qty;
+ const el=document.getElementById("cartitems");
+ if(!cart.length){el.innerHTML='<div class="empty">Sua sacolinha está vazia.<br>Adicione algo gostoso! 😋</div>'}
+ else el.innerHTML=cart.map(x=>`<div class="cartline"><div><b>${x.name}</b><small>${x.price===0?"Acompanhamento incluso":brl(x.price)+" cada"}</small><div class="qty"><button onclick="changeQty('${x.key}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty('${x.key}',1)">+</button></div></div><div class="lineprice">${brl(x.price*x.qty)}</div></div>`).join("");
+ document.getElementById("total").textContent=brl(cart.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function changeQty(key,delta){const x=cart.find(a=>a.key===key);if(!x)return;x.qty+=delta;if(x.qty<=0)cart.splice(cart.indexOf(x),1);updateCart()}
+function openCart(){document.getElementById("overlay").classList.add("open")}
+function closeCart(){document.getElementById("overlay").classList.remove("open")}
+function finishOrder(){
+ if(!cart.length){alert("Adicione pelo menos um item à sacolinha.");return}
+ const list=cart.map(x=>`${x.qty}x ${x.name}`).join("\\n");
+ alert("Demonstração do pedido:\\n\\n"+list+"\\n\\nTotal: "+document.getElementById("total").textContent+"\\n\\nEste site é apenas uma demonstração. Nenhum pedido foi enviado.");
+}
+</script>
+</body></html>
